@@ -12,3 +12,17 @@ Als Ideengeber und technischer Ansprechpartner für das studentische Entwickler-
 
 ## Projekt-Dokumentation
 Die von mir erstellten Architektur-Pläne und Figma-Mockups befinden sich im Ordner `/docs`.
+
+## Lokales Ausführen (Development Setup)
+
+### 1. Backend & Datenbank (Docker)
+Das Backend (Swift Vapor) und die PostgreSQL-Datenbank sind containerisiert und können via Docker gestartet werden:
+1. Terminal öffnen und in den Backend-Ordner navigieren: `cd BackEnd/SafeAndBrave`
+2. Container starten: `docker-compose up -d`
+3. Das Backend läuft nun lokal und ist mit der Datenbank verbunden.
+
+### 2. Frontend (iOS App)
+*Voraussetzung: macOS mit installiertem Xcode.*
+1. In den Frontend-Ordner navigieren.
+2. Die Datei `FrontEnd/StaySafeAndBrave/StaySafeAndBrave.xcodeproj` in Xcode öffnen.
+3. Einen Simulator (z.B. iPhone 16 Pro) auswählen und das Projekt bauen (`Cmd + R`).
