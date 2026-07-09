@@ -1,0 +1,42 @@
+pipeline {
+    agent any
+
+    environment {
+        BACKEND_DIR = 'Backend/SafeAndBrave'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'git@github.com:Clein2312/MIC_2025_StaySafeAndBrave.git'
+            }
+        }
+
+        stage('Build & Run DVWA') {
+            steps {
+                dir(BACKEND_DIR){
+                    sh 'docker compose down || true'    // Clean up from previous run
+                    sh 'docker compose up -d'
+                }
+            }
+        }
+
+        // stage('Trivy Scan') {
+        //     steps {
+        //         // Scan Docker image for vulnerabilities
+        //         sh '''
+        //         trivy image --severity HIGH,CRITICAL \
+        //             --format template \
+        //             --template "@/var/lib/jenkins/templates/html.tpl" -o trivy-image-report.html ghcr.io/digininja/dvwa:latest
+        //         '''
+        //         // Scan the DVWA application filesystem
+        //         sh '''
+        //         trivy fs . --severity HIGH,CRITICAL \
+        //             --format table -o trivy-fs-report.txt
+        //         '''
+        //     }
+        // }
+        
+
+    }
+}
